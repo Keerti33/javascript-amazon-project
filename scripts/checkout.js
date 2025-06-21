@@ -104,5 +104,17 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
 
      const container = document.querySelector(`.js-cart-item-container-${productId}`);
      container.remove();
+     
     });
+
 });
+
+let cartQuantity = 0;
+
+      cart.forEach((cartTime) => {
+        cartQuantity += cartTime.quantity;
+      });
+      console.log(cartQuantity);
+
+      document.querySelector('.js-return-to-home-link')
+        .innerHTML = cartQuantity;

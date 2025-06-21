@@ -61,7 +61,7 @@ products.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
-
+updateCartQuantity();
 
 function updateCartQuantity() {
 let cartQuantity = 0;
@@ -69,6 +69,7 @@ let cartQuantity = 0;
       cart.forEach((cartTime) => {
         cartQuantity += cartTime.quantity;
       });
+      console.log(cartQuantity);
 
       document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
