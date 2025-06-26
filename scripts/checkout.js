@@ -10,6 +10,10 @@ hello();
 const today = dayjs();
 const deliveryDate = today.add(7 , 'days');
 deliveryDate.format('dddd , MMMM D');
+
+function renderOrderSumaary(){
+
+ 
 let cartSummaryHTML ='';
 
 cart.forEach((cartItem) => {
@@ -154,6 +158,10 @@ document.querySelectorAll('.js-delivery-option')
   Element.addEventListener('click' , () => {
     const {productId , deliveryOptionId} = element.dataset
    updateDeliveryOption(productId , deliveryOptionId);
+   renderOrderSumaary();
   });
 }
 );
+}
+
+renderOrderSumaary();
