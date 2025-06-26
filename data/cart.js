@@ -59,3 +59,15 @@ export function calculateCartQuantity(){
   });
   return cartQuantity;
 }
+
+export function updateDeliveryOption(productId , deliveryOptionId){
+  let matchingItem;
+
+      cart.forEach((cartTime) => {
+        if (productId === cartTime.productId) {
+          matchingItem = cartTime;
+        }
+      });
+  matchingItem.deliveryOptionId = deliveryOptionId;
+  saveToStorage();
+}
