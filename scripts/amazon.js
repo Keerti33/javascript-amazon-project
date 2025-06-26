@@ -1,4 +1,4 @@
-import {cart , addToCart} from '../data/cart.js';
+import {cart , addToCart , calculateCartQuantity} from '../data/cart.js';
 import {products} from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 
@@ -64,15 +64,18 @@ document.querySelector('.js-products-grid').innerHTML = productsHTML;
 updateCartQuantity();
 
 function updateCartQuantity() {
-let cartQuantity = 0;
-
-      cart.forEach((cartTime) => {
-        cartQuantity += cartTime.quantity;
-      });
+const cartQuantity = calculateCartQuantity();
       console.log(cartQuantity);
 
+        if(cartQuantity === 0)
+        {
+          document.querySelector('.js-cart-quantity').innerHTML = ' ';
+        }
+        else{
+          
       document.querySelector('.js-cart-quantity')
         .innerHTML = cartQuantity;
+        }
 }
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
