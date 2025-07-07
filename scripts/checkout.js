@@ -2,12 +2,60 @@ import {renderCheckoutHeader} from "./checkout/checkoutHeader.js";
 import { renderOrderSummary } from "./checkout/orderSummary.js";
 import {renderPaymentSummary} from "./checkout/paymentSummary.js"
 import {loadProducts} from '../data/products.js';
+import { loadCart } from "../data/cart.js"; 
 //import '../data/cart-class.js'
 //import '../data/backend-practise.js' ;
 
-loadProducts(() => {
-renderOrderSummary();
-renderPaymentSummary();
+Promise.all([
+    new Promise((resolve) => {
+        loadProducts(() => {
+        resolve('value1') ;
+        });
+    }),
+    new Promise((resolve) => {
+        loadCart(() => {
+        resolve('value2') ;
+        });
+    })
+
+    ]).then((values) => {
+    console.log(values[0]); // 'value1'
+    console.log(values[1]); // 'value2'
+    
+    renderCheckoutHeader() ;
+    renderOrderSummary() ;
+    renderPaymentSummary() ;
+    }); 
+
+
+/*new Promise((resolve) => {
+   
+   loadProducts(() => {
+     
+     resolve('value1') ;
+   });
+
+}).then((value) => {
+console.log(value) ; // 'value1'
+
+   return new Promise((resolve) => {
+     loadCart(() => {
+       resolve() ;
+     });
+   });
+
+}).then(() => {
+   renderCheckoutHeader() 
+   renderOrderSummary() ;
+   renderPaymentSummary() ;
 });
-renderCheckoutHeader();
+*/
+/*loadProducts(() => {
+loadCart(() => {
+    renderOrderSummary();
+    renderPaymentSummary();
+});
+
+});*/
+/*renderCheckoutHeader();*/
 
