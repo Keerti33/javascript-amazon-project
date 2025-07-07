@@ -7,7 +7,20 @@ import { loadCart } from "../data/cart.js";
 //import '../data/backend-practise.js' ;
 
 async function loadPage() {
-  console.log('load page');
+    try {
+        // throw 'error1';
+        await loadProductsFetch();
+        await  new Promise((resolve , reject) => {
+        loadCart(() => {
+            // reject('error3') ;
+        resolve('value3') ;
+        });
+    });
+
+    } catch (error) {
+      console.log('Unexpected error. Please try again later.');   
+    }
+  
 
   await loadProductsFetch();
   await  new Promise((resolve) => {
